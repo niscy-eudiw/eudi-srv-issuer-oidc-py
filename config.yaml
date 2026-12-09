@@ -173,7 +173,9 @@ op:
         class: idpyoidc.server.oidc.registration.Registration
         kwargs:
           client_authn_method: null
-          client_secret_expiration_time: 432000
+          # false: registered clients never expire (idpyoidc default: 30 days, after which
+          # every request from that client_id is rejected until a restart).
+          client_secret_expires: false
       # Token introspection for the issuer backend (protected by backend_api_key).
       introspection:
         path: introspection
